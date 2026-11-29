@@ -1,0 +1,15 @@
+[theme]
+base = "light"
+primaryColor = "#111111"
+backgroundColor = "#e6e7ee"
+secondaryBackgroundColor = "#dcdde6"
+textColor = "#111111"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+maxUploadSize = 10   # MB, matches MAX_UPLOAD_MB in the app

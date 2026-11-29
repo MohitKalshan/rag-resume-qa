@@ -1,0 +1,354 @@
+/* ==================================================================
+   SOFT BRUTALISM
+   Rule: neumorphism for SURFACES you read (canvas, answer, wells, input);
+         brutalism for things you ACT on and for type (buttons, chips,
+         your messages, headline, labels).
+   ================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  /* Neumorphic base: one hue, light comes from the top-left */
+  --canvas: #e6e7ee;
+  --canvas-deep: #dcdde6;
+  --hi: rgba(255, 255, 255, 0.9);           /* light-side shadow */
+  --lo: rgba(163, 167, 189, 0.55);          /* dark-side shadow */
+  --raised: 8px 8px 18px var(--lo), -8px -8px 18px var(--hi);
+  --raised-sm: 4px 4px 10px var(--lo), -4px -4px 10px var(--hi);
+  --inset: inset 4px 4px 9px var(--lo), inset -4px -4px 9px var(--hi);
+  --inset-deep: inset 6px 6px 12px var(--lo), inset -6px -6px 12px var(--hi);
+
+  /* Brutalist ink */
+  --ink: #111111;
+  --ink-2: #44464f;                         /* 8.6:1 on canvas */
+  --accent: #ffd23f;                        /* signal yellow */
+  --danger: #e63946;
+  --ok: #18a058;
+  --stroke: 2.5px solid var(--ink);
+  --hard: 5px 5px 0 var(--ink);
+  --hard-sm: 3px 3px 0 var(--ink);
+
+  --soft-radius: 22px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --display: "Space Grotesk", -apple-system, system-ui, sans-serif;
+  --mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+html, body, [data-testid="stAppViewContainer"], .stMarkdown, button, input, textarea {
+  font-family: var(--display) !important;
+  -webkit-font-smoothing: antialiased;
+}
+[data-testid="stAppViewContainer"], [data-testid="stHeader"], [data-testid="stBottom"] > div {
+  background: var(--canvas) !important;
+}
+[data-testid="stMainBlockContainer"] { padding-top: 3rem; padding-bottom: 8rem; max-width: 46rem; }
+[data-testid="stAppDeployButton"], [data-testid="stDecoration"] { display: none; }
+
+.stMarkdown p, .stMarkdown li, .stMarkdown strong, .stMarkdown code { font-family: var(--display) !important; }
+.stMarkdown p, .stMarkdown li { font-size: 1.0625rem; line-height: 1.6; color: var(--ink); }
+/* Bold text gets a highlighter stroke — the one place yellow appears in prose */
+.stMarkdown strong {
+  font-weight: 700;
+  background: linear-gradient(transparent 58%, var(--accent) 58%, var(--accent) 92%, transparent 92%);
+  padding: 0 0.1em;
+}
+
+/* Visible, brutal focus everywhere — neumorphism's biggest a11y gap */
+:where(button, summary, textarea, input):focus-visible {
+  outline: 3px solid var(--ink) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 6px var(--accent) !important;
+}
+
+/* ------------------------------------------------------------------
+   Hero (brutal type on a soft field)
+   ------------------------------------------------------------------ */
+.hero { padding: 1rem 0 2.25rem; }
+.hero__row { display: flex; align-items: center; gap: 0.625rem; flex-wrap: wrap; }
+.kicker, .status {
+  font-family: var(--mono) !important; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.3rem 0.625rem; border: var(--stroke); background: #fff; color: var(--ink);
+}
+.kicker { background: var(--ink); color: var(--accent); }
+.status i { width: 0.55rem; height: 0.55rem; display: block; border: 1.5px solid var(--ink); }
+.status--up i { background: var(--ok); }
+.status--down i { background: var(--danger); }
+
+.hero h1 {
+  font-family: var(--display) !important;
+  font-size: clamp(2.75rem, 9vw, 4.5rem) !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  line-height: 0.92 !important;
+  letter-spacing: -0.045em !important;
+  color: var(--ink) !important;
+  margin: 1.25rem 0 1rem !important; padding: 0 !important;
+}
+.hero h1 mark {
+  background: var(--accent); color: var(--ink);
+  padding: 0 0.12em; box-shadow: var(--hard-sm); border: var(--stroke);
+  display: inline-block; transform: rotate(-1.5deg);
+}
+.hero p {
+  font-family: var(--mono) !important; font-size: 0.875rem !important; line-height: 1.6 !important;
+  color: var(--ink-2) !important; margin: 0 !important; max-width: 30rem;
+}
+
+/* ------------------------------------------------------------------
+   Brutal buttons: hard shadow that you physically press into
+   ------------------------------------------------------------------ */
+.stButton button {
+  border-radius: 0 !important;
+  border: var(--stroke) !important;
+  background: #fff !important;
+  color: var(--ink) !important;
+  box-shadow: var(--hard);
+  transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out), background-color 120ms ease;
+}
+.stButton button p {
+  font-family: var(--mono) !important; font-weight: 700 !important;
+  text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8125rem !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  .stButton button:hover:not(:disabled) {
+    background: var(--accent) !important;
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--ink);
+  }
+}
+/* Press: the button travels onto its own shadow — instant, physical */
+.stButton button:active:not(:disabled) {
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 var(--ink);
+  transition-duration: 60ms;
+}
+.stButton button:disabled { opacity: 0.45; box-shadow: none; }
+
+/* Suggestion chips: taller, left-aligned, numbered */
+.st-key-suggestions [data-testid="stHorizontalBlock"] { gap: 1.25rem; }
+.st-key-suggestions button { min-height: 4rem; justify-content: flex-start !important; padding: 0 1.25rem !important; }
+.st-key-suggestions .stElementContainer { margin-bottom: 0.5rem; }
+
+/* Entrance: once per session, short uneven stagger */
+[class*="st-key-suggest_"] { animation: rise 320ms var(--ease-out) both; }
+.st-key-suggest_1 { animation-delay: 40ms; }
+.st-key-suggest_2 { animation-delay: 70ms; }
+.st-key-suggest_3 { animation-delay: 95ms; }
+
+/* ------------------------------------------------------------------
+   Messages
+   ------------------------------------------------------------------ */
+[data-testid^="stChatMessageAvatar"] { display: none; }
+[data-testid="stChatMessage"] {
+  background: transparent !important; padding: 0 !important; gap: 0 !important;
+  margin-bottom: 1.5rem;
+  animation: rise 260ms var(--ease-out) both;   /* mount only */
+}
+
+/* You: a brutal yellow block, pinned right */
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) { flex-direction: row-reverse; }
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) [data-testid="stChatMessageContent"] {
+  flex: 0 1 auto; max-width: 80%;
+  margin: 0 0 0 auto !important;
+  background: var(--accent);
+  border: var(--stroke);
+  box-shadow: var(--hard);
+  padding: 0.75rem 1.125rem;
+}
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) [data-testid="stChatMessageContent"] * {
+  margin-bottom: 0 !important;
+}
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) p { font-weight: 500; }
+
+/* Assistant: a soft, raised neumorphic card */
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) [data-testid="stChatMessageContent"] {
+  background: var(--canvas);
+  border-radius: var(--soft-radius);
+  box-shadow: var(--raised);
+  padding: 1.5rem 1.625rem 1.375rem;
+}
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) [data-testid="stChatMessageContent"]::before {
+  content: "ANSWER";
+  display: block; margin-bottom: 0.75rem;
+  font: 700 0.6875rem/1 var(--mono); letter-spacing: 0.12em; color: var(--ink-2);
+}
+
+/* Not grounded: a pressed-in well — "nothing here" reads as an empty slot */
+.notice {
+  font-family: var(--mono); font-size: 0.875rem; line-height: 1.6; color: var(--ink-2);
+  padding: 1rem 1.125rem; border-radius: 16px; box-shadow: var(--inset);
+}
+/* Errors break the soft surface: brutal red */
+.notice--error {
+  color: #fff; background: var(--danger); border: var(--stroke); border-radius: 0;
+  box-shadow: var(--hard-sm);
+}
+
+/* Thinking: three ink squares, opacity only */
+.thinking { display: inline-flex; gap: 6px; padding: 0.25rem 0; }
+.thinking span { width: 10px; height: 10px; background: var(--ink); animation: pulse 900ms ease-in-out infinite; }
+.thinking span:nth-child(2) { animation-delay: 150ms; }
+.thinking span:nth-child(3) { animation-delay: 300ms; }
+
+/* ------------------------------------------------------------------
+   Sources: debossed wells inside the raised card
+   ------------------------------------------------------------------ */
+.sources { margin-top: 1.25rem; display: grid; gap: 0.625rem; }
+.sources__label { font: 700 0.6875rem/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 0.25rem; }
+.source { border-radius: 14px; box-shadow: var(--inset); transition: box-shadow 200ms var(--ease-out); }
+.source[open] { box-shadow: var(--inset-deep); }
+.source summary {
+  list-style: none; cursor: pointer; user-select: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.75rem 1rem; min-height: 44px; font-size: 0.875rem; border-radius: 14px;
+}
+.source summary::-webkit-details-marker { display: none; }
+.source summary::before {
+  content: "+"; font: 700 0.875rem/1 var(--mono); width: 1.25rem; height: 1.25rem; flex-shrink: 0;
+  display: grid; place-items: center; border: 2px solid var(--ink); background: #fff;
+  transition: transform 160ms var(--ease-out);
+}
+.source[open] summary::before { content: "−"; background: var(--accent); }
+.source__name { font-family: var(--display); font-weight: 700; color: var(--ink); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.source__meta { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-2); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.source p {
+  margin: 0 !important; padding: 0 1rem 1rem 3.25rem !important;
+  font-family: var(--mono) !important; font-size: 0.8125rem !important; line-height: 1.65 !important; color: var(--ink-2) !important;
+}
+
+/* ------------------------------------------------------------------
+   Composer: a pressed-in neumorphic well with a brutal send key
+   ------------------------------------------------------------------ */
+[data-testid="stChatInput"] {
+  border-radius: var(--soft-radius) !important;
+  border: 2.5px solid transparent !important;
+  background: var(--canvas) !important;
+  box-shadow: var(--inset);
+  transition: box-shadow 200ms var(--ease-out), border-color 120ms ease;
+}
+[data-testid="stChatInput"] > div { background: transparent !important; border-color: transparent !important; border-radius: inherit !important; }
+[data-testid="stChatInput"]:focus-within { border-color: var(--ink) !important; box-shadow: var(--inset-deep); }
+[data-testid="stChatInput"] textarea { font-size: 1rem !important; color: var(--ink) !important; }
+[data-testid="stChatInput"] textarea::placeholder { color: var(--ink-2) !important; opacity: 1; }
+[data-testid="stChatInput"] :focus-visible { box-shadow: none !important; outline: none !important; } /* the well itself shows focus */
+
+[data-testid="stChatInputSubmitButton"] {
+  border-radius: 0 !important; background: var(--ink) !important; color: var(--accent) !important;
+  border: var(--stroke) !important; box-shadow: var(--hard-sm);
+  transition: transform 80ms var(--ease-out), box-shadow 80ms var(--ease-out);
+}
+[data-testid="stChatInputSubmitButton"] svg { fill: var(--accent) !important; color: var(--accent) !important; }
+[data-testid="stChatInputSubmitButton"]:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+[data-testid="stChatInputSubmitButton"]:disabled { background: transparent !important; border-color: rgba(17,17,17,0.3) !important; box-shadow: none; }
+[data-testid="stChatInputSubmitButton"]:disabled svg { fill: rgba(17,17,17,0.35) !important; color: rgba(17,17,17,0.35) !important; }
+
+/* ------------------------------------------------------------------
+   Sidebar: brutal panel edge, soft controls
+   ------------------------------------------------------------------ */
+[data-testid="stSidebar"] { background: var(--canvas) !important; border-right: var(--stroke); }
+.sidebar-title { font: 700 1.5rem/1 var(--display); text-transform: uppercase; letter-spacing: -0.03em; margin-bottom: 1.25rem; color: var(--ink); }
+[data-testid="stSidebar"] label p { font-family: var(--mono) !important; font-size: 0.75rem !important; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
+[data-testid="stSidebar"] [data-baseweb="input"] { border-radius: 12px !important; border: none !important; background: var(--canvas) !important; box-shadow: var(--inset); }
+[data-testid="stSidebar"] [data-baseweb="input"] input { background: transparent !important; font-family: var(--mono) !important; font-size: 0.8125rem; }
+
+/* ------------------------------------------------------------------
+   Motion
+   ------------------------------------------------------------------ */
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@keyframes fade { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-testid="stChatMessage"], [class*="st-key-suggest_"] { animation: fade 180ms ease both; }
+  .stButton button:hover:not(:disabled), .stButton button:active:not(:disabled),
+  [data-testid="stChatInputSubmitButton"]:active { transform: none !important; }
+  .hero h1 mark { transform: none; }
+}
+@media (prefers-contrast: more) {
+  :root { --ink-2: #222; --lo: rgba(90, 94, 120, 0.7); }
+  [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) [data-testid="stChatMessageContent"],
+  .source, [data-testid="stChatInput"], .notice { border: var(--stroke) !important; }
+}
+
+/* ------------------------------------------------------------------
+   Uploader (embedded mode): a pressed-in drop well with a brutal button
+   ------------------------------------------------------------------ */
+.st-key-uploader { margin-bottom: 1.75rem; }
+.st-key-uploader label p {
+  font: 700 0.75rem/1 var(--mono) !important; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2) !important;
+}
+[data-testid="stFileUploaderDropzone"] {
+  background: var(--canvas) !important;
+  border: 2.5px dashed rgba(17, 17, 17, 0.35) !important;
+  border-radius: var(--soft-radius) !important;
+  box-shadow: var(--inset);
+  padding: 1.25rem 1.5rem !important;
+  transition: border-color 160ms ease, box-shadow 200ms var(--ease-out);
+}
+[data-testid="stFileUploaderDropzone"]:hover { border-color: var(--ink) !important; box-shadow: var(--inset-deep); }
+[data-testid="stFileUploaderDropzoneInstructions"] span,
+[data-testid="stFileUploaderDropzoneInstructions"] small { font-family: var(--mono) !important; color: var(--ink-2) !important; }
+[data-testid="stFileUploaderDropzone"] button {
+  border-radius: 0 !important; border: var(--stroke) !important; background: #fff !important; color: var(--ink) !important;
+  font: 700 0.8125rem/1 var(--mono) !important; text-transform: uppercase; letter-spacing: 0.06em;
+  box-shadow: var(--hard-sm); transition: transform 80ms var(--ease-out), box-shadow 80ms var(--ease-out);
+}
+[data-testid="stFileUploaderDropzone"] button:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+[data-testid="stFileUploaderFile"] { font-family: var(--mono); }
+
+/* ------------------------------------------------------------------
+   API key field (embedded mode)
+   ------------------------------------------------------------------ */
+.st-key-apikey { margin-bottom: 1.75rem; animation: rise 260ms var(--ease-out) both; }
+.st-key-apikey label p {
+  font: 700 0.75rem/1 var(--mono) !important; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2) !important;
+}
+.st-key-apikey [data-baseweb="input"] {
+  border-radius: var(--soft-radius) !important; border: 2.5px solid transparent !important;
+  background: var(--canvas) !important; box-shadow: var(--inset); min-height: 3.5rem;
+  transition: border-color 120ms ease, box-shadow 200ms var(--ease-out);
+}
+.st-key-apikey [data-baseweb="input"]:focus-within { border-color: var(--ink) !important; box-shadow: var(--inset-deep); }
+.st-key-apikey [data-baseweb="input"] > div, .st-key-apikey input { background: transparent !important; }
+.st-key-apikey input { font-family: var(--mono) !important; font-size: 0.9375rem !important; padding-left: 1.125rem !important; }
+.st-key-apikey input:focus-visible { outline: none !important; box-shadow: none !important; }
+.hint { font-family: var(--mono) !important; font-size: 0.8125rem !important; color: var(--ink-2) !important; margin: 0.75rem 0 0 !important; }
+.hint a { color: var(--ink) !important; font-weight: 700; text-decoration: none; background: linear-gradient(transparent 60%, var(--accent) 60%); }
+.key-chip {
+  font: 700 0.75rem/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 0.625rem 0.75rem; margin: 1rem 0 0.5rem; border-radius: 12px; box-shadow: var(--inset); color: var(--ink);
+}
+
+/* ------------------------------------------------------------------
+   Sidebar: Advanced settings (soft panel, brutal labels)
+   ------------------------------------------------------------------ */
+[data-testid="stSidebar"] [data-testid="stExpander"] details {
+  border: none !important; border-radius: 18px !important;
+  background: var(--canvas) !important; box-shadow: var(--raised-sm);
+}
+[data-testid="stSidebar"] [data-testid="stExpander"] summary {
+  min-height: 44px; border-radius: 18px;
+}
+[data-testid="stSidebar"] [data-testid="stExpander"] summary p {
+  font: 700 0.8125rem/1 var(--mono) !important; text-transform: uppercase; letter-spacing: 0.06em;
+}
+[data-testid="stSidebar"] [data-testid="stExpander"] details[open] summary { box-shadow: inset 0 -2px 0 rgba(17,17,17,0.08); border-radius: 18px 18px 0 0; }
+/* Select: an inset well like the other inputs */
+[data-testid="stSidebar"] [data-baseweb="select"] > div {
+  border-radius: 12px !important; border: none !important; background: var(--canvas) !important; box-shadow: var(--inset);
+  font-family: var(--mono) !important; font-size: 0.8125rem;
+}
+/* Slider: ink track, square brutal thumb */
+[data-testid="stSidebar"] [data-baseweb="slider"] [role="slider"] {
+  border-radius: 0 !important; width: 16px !important; height: 16px !important;
+  background: var(--accent) !important; border: 2.5px solid var(--ink) !important; box-shadow: 2px 2px 0 var(--ink) !important;
+}
+[data-testid="stSidebar"] [data-testid="stSliderThumbValue"],
+[data-testid="stSidebar"] [data-testid="stSliderTickBarMin"],
+[data-testid="stSidebar"] [data-testid="stSliderTickBarMax"] { font-family: var(--mono) !important; font-weight: 700; color: var(--ink) !important; }
+[data-testid="stSidebar"] .stButton { margin-top: 0.75rem; }

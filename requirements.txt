@@ -1,0 +1,20 @@
+# CPU-only PyTorch: the default Linux wheel pulls ~2 GB of CUDA libraries
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic-settings>=2.4
+sentence-transformers>=3.0
+faiss-cpu>=1.8
+cohere>=5.11
+pypdf>=4.0
+langchain-text-splitters>=0.3
+numpy>=1.26
+
+# frontend
+streamlit>=1.40
+httpx>=0.27
+
+# dev
+pytest>=8

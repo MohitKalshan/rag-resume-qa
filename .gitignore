@@ -1,0 +1,23 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Environments & caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated
+vector_store/
+
+# Data (keep personal documents out of the repo)
+*.pdf
+
+# OS / editor
+.DS_Store
+.vscode/
+
+.claude/
